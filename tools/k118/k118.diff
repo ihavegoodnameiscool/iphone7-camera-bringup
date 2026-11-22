@@ -1,0 +1,15 @@
+# k118 exact changed ranges
+# original 7ca29e6d519c888901439cc6aa537f3ac094654a85e75cdc2fd42e9423d4df62
+# patched  ce4a081484183a9b961f772c5b566b8cb680e22fdbf351805c9be598a446ef46
+
+0x5E370  frame 0x38 -> 0x58    8eb0 -> 96b0  (.hook_5e370)
+0x5E382  entry zeroing before lane branch  40f98f0a -> 70f1a7bc  (.hook_5e382)
+0x5E588  per-invocation record  20b13046 -> 70f1b0bb  (.hook_5e588)
+0x5E898  first-check skip/log  0a294adb -> 70f14bba  (.hook_5e898)
+0x5E8AA  first-check log exit  4ff0ff30 -> 70f14fba  (.hook_5e8aa)
+0x5E8FC  default/no-copy       00200f2b -> 70f130ba  (.hook_5e8fc)
+0x5E918  copy callback returned  00200ae0 -> 70f12bba  (.hook_5e918)
+0x5E92E  status fail           4ff0ff30 -> 70f128ba  (.hook_5e92e)
+0x5E5E0  terminal trace before original log  60680a28 -> 70f1d8bb  (.hook_5e5e0)
+0x1CECD4  0x1CECD4..0x1CEE15  cave code (322 bytes)
+0x1CEE80  0x1CEE80..0x1CEEA6  format string

@@ -1,0 +1,62 @@
+gol bytes: 65612
+gol lines: 458
+LPDPAuxRead2 entries: 0
+  first-status distribution: {}
+  AUX address distribution: {}
+  full status tuples: {}
+  first line per status tuple:
+AUX not-ready: total=0 read=0 write=0
+training passed lines: 0
+training failed lines: 1
+    LPDP full link training had failed: 0x00
+training error lines: 0
+LinkTraining lines: 1
+    CLPDP:LinkTraining: ch: 0, streamassign: 2
+LPDP tuning command lines: 1
+    CH = 0 CMD = 0x051b [CISP_CMD_CH_LPDP_HS_RECEIVER_TUNING_SET]
+CISP enumeration lines: 0
+first LPDPAuxRead2 with status byte 0x01: none
+first training-passed line: none
+first training-failed line: LPDP full link training had failed: 0x00
+first non-0x00/0x01/0x02 status entries:
+
+-- unfiltered tail --
+   [MSC] CH = 0x0   MIPI FREQ Set [7] in config [1/1]
+   [ISP: 693.666504] CH = 0 CMD = 0x0105 [CISP_CMD_CH_CAMERA_CONFIG_CURRENT_GET]
+   [MSC] CH = 0x0   Camera current config Get [1]
+   [ISP: 695.792603] CH = 0x0 CMD = 0x0100 [CISP_CMD_CH_START]
+   CLPDP:LinkTraining: ch: 0, streamassign: 2
+   K118AUX 06000566 00380001 00000000 00800000 00000033 00070165
+   ERR: ./H9ISP/drivers/SENSOR/IMX303/CImageSensorIMX303.cpp, 885: LPDP full link training had failed: 0x00
+   ERR: ./H9ISP/drivers/I2C/CSMBusController.cpp, 477: MSCSysConfiguratorSmb00: smsta=0x9011e, xfxta=0x0
+   ERR: ./H9ISP/drivers/I2C/CSMBusController.cpp, 477: MSCSysConfiguratorSmb00: smsta=0x9011e, xfxta=0x0
+   ERR: ./H9ISP/drivers/I2C/CSMBusController.cpp, 477: MSCSysConfiguratorSmb00: smsta=0x9011e, xfxta=0x0
+   ERR: ./H9ISP/drivers/I2C/CSMBusController.cpp, 477: MSCSysConfiguratorSmb00: smsta=0x9011e, xfxta=0x0
+   16+0 records in
+   16+0 records out
+   65536 bytes (64 K) copied, 0.001 s, 63 M/s
+
+== K118AUX diagnostic ==
+K118AUX raw lines: 1
+   K118AUX 06000566 00380001 00000000 00800000 00000033 00070165
+K118AUX parseable lines: 1
+
+K118AUX[1] raw: K118AUX 06000566 00380001 00000000 00800000 00000033 00070165
+  w0=0x06000566 seq=102 stage=5 wrapper_ret=0x00 requested_len=6
+  w1=0x00380001 status_snapshot_low24=0x380001 byte0=0x01 byte1=0x00 byte2=0x38 high=0x00 (high invalid)
+  w2=0x00000000 copy_callback_return=0x00000000 (semantics unknown; not a length)
+  w3=0x00800000 w4=0x00000033 destination_snapshot=00 00 80 00 33 00 (not a verified copy)
+  w5=0x00070165 retry=101 lane=1 flags=0x07 terminal=0x00
+  flags: captured=1 dest_sampled=1 callback_executed=1 length_verified=0 status_fresh=0
+  checks:
+    seq == retry + 1: PASS (seq=102 retry=101)
+    terminal byte matches w3[0]: PASS (0x00 vs 0x00)
+    w4 upper 16 bits zero: PASS (0x00000033)
+    flags captured+dest_sampled: PASS (0x07)
+    flags length_verified/status_fresh zero: PASS (0x07)
+    stage5 iff flags bit 0x04: PASS (stage=5 flags=0x07)
+    requested_len == 6: PASS (6)
+  classification: COPY_CALLBACK_RETURNED / LENGTH_AND_FRESHNESS_INDETERMINATE
+  note: copy callback returned; not a verified six-byte copy; w3/w4 are a destination snapshot
+
+Correlation: training failed and K118AUX is present; use the last line as the terminal record.

@@ -1,0 +1,27 @@
+Selected firmware messages in chronological order within each capture. Intervening commands omitted.
+
+First-start capture B (ISP seconds)
+Matched one here for the sensorId (0x303) lenID (0x1) actuatorId (1) integratorId (2) in item 0
+[ISP: 0.716226] CH = 0 CMD = 0x0107 [CISP_CMD_CH_CAMERA_CONFIG_SELECT]
+[MSC] CH = 0x0   Camera set to config -> 1
+[ISP: 0.765103] CH = 0 CMD = 0x0107 [CISP_CMD_CH_CAMERA_CONFIG_SELECT]
+[MSC] CH = 0x0   Camera set to config -> 1
+[ISP: 0.767027] CH = 0 CMD = 0x011b [CISP_CMD_CH_CAMERA_MIPI_FREQ_SELECT]
+[MSC] CH = 0x0   MIPI FREQ Set [0] in config [1/1]
+[ISP: 0.769726] CH = 0 CMD = 0x0115 [CISP_CMD_CH_SIF_PIXEL_FORMAT_SET]
+[ISP: 0.771511] CH = 0x0 CMD = 0x0100 [CISP_CMD_CH_START]
+CLPDP:LinkTraining: ch: 0, streamassign: -1
+LPDP full link training passed!: 0x0000  0x4D
+
+Streaming capture A (ISP seconds; archived syslog event Nov 16 at 15:44:41)
+30.667898 0 0x0107 CISP_CMD_CH_CAMERA_CONFIG_SELECT
+-- - MSC [MSC] CH = 0x0   Camera current config Get [1]
+30.669760 0 0x011b CISP_CMD_CH_CAMERA_MIPI_FREQ_SELECT
+-- - MSC [MSC] CH = 0x0   MIPI FREQ Set [7] in config [1/1]
+30.671118 0 0x0115 CISP_CMD_CH_SIF_PIXEL_FORMAT_SET
+[ISP: 30.673866] CH = 0x0 CMD = 0x0100 [CISP_CMD_CH_START]
+LPDP full link training passed!: 0x0000  0x4D
+
+Separate v11 command capture, little-endian wire bytes
+v11-080  00000000 1b010000 00000000 07000000
+v11-086  00000000 15010000 00000000 01000000

@@ -1,0 +1,5 @@
+run,sensor_refclock,aux_read_failure_messages,aux_not_ready_messages,training_fail_messages,training_pass_messages
+k115,0x83000003,88,14,1,0
+k116,0x83000003,83,19,1,0
+k117,0x81000016,0,0,1,0
+k118,0x81000016,0,0,1,0
